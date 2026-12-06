@@ -16,14 +16,14 @@ concurrency:
 
 jobs:
   terraform:
-    uses: kerim-kilic/ci-workflows/.github/workflows/terraform.yml@RELEASE_SHA # v1.0.0
+    uses: kerim-kilic/ci-workflows/.github/workflows/terraform.yml@RELEASE_SHA # v1.2.0
     with:
       # Off until the existing findings are triaged: fix them, or accept the deliberate lab shortcuts inline
       # (#trivy:ignore:<id>) with a reason that matches the README's "Shortcuts taken". Then remove this line.
       trivy: false
 
   repo:
-    uses: kerim-kilic/ci-workflows/.github/workflows/repo-checks.yml@RELEASE_SHA # v1.0.0
+    uses: kerim-kilic/ci-workflows/.github/workflows/repo-checks.yml@RELEASE_SHA # v1.2.0
     with:
       shellcheck-paths: scripts/*.sh instance/*.sh
 
@@ -38,3 +38,6 @@ jobs:
       # Python 3 is preinstalled on the runner, and the scrubber only uses the standard library.
       - name: Test the scrubber
         run: python3 -m unittest discover -s scripts -v
+
+  secrets:
+    uses: kerim-kilic/ci-workflows/.github/workflows/secrets.yml@RELEASE_SHA # v1.2.0

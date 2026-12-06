@@ -7,6 +7,7 @@ checks only: no cloud credentials, nothing planned, applied or deployed. Deploym
 | --- | --- |
 | [`terraform.yml`](.github/workflows/terraform.yml) | `terraform fmt`, `terraform validate` per root module, TFLint, Trivy |
 | [`repo-checks.yml`](.github/workflows/repo-checks.yml) | actionlint and zizmor on the workflows, ShellCheck on the scripts |
+| [`secrets.yml`](.github/workflows/secrets.yml) | gitleaks on the full git history, with findings redacted in the log |
 
 Tool versions are pinned in the workflows, so every repository that calls them lints with the same versions.
 
@@ -20,14 +21,17 @@ permissions:
 
 jobs:
   terraform:
-    uses: kerim-kilic/ci-workflows/.github/workflows/terraform.yml@<commit-sha> # v1.0.0
+    uses: kerim-kilic/ci-workflows/.github/workflows/terraform.yml@<commit-sha> # v1.2.0
     with:
       validate-directories: '["envs/dev", "envs/prod"]'
 
   repo:
-    uses: kerim-kilic/ci-workflows/.github/workflows/repo-checks.yml@<commit-sha> # v1.0.0
+    uses: kerim-kilic/ci-workflows/.github/workflows/repo-checks.yml@<commit-sha> # v1.2.0
     with:
       shellcheck-paths: scripts/*.sh
+
+  secrets:
+    uses: kerim-kilic/ci-workflows/.github/workflows/secrets.yml@<commit-sha> # v1.2.0
 ```
 
 Dependabot's `github-actions` ecosystem bumps the SHA and the comment when a new release is tagged. Don't pass
@@ -52,6 +56,16 @@ Full callers are in [`examples/`](examples/).
 | --- | --- | --- |
 | `shellcheck-paths` | empty (skipped) | Space-separated paths or globs, such as `scripts/*.sh`. Fails when nothing matches |
 | `zizmor` | `true` | Audit the workflows with zizmor, using the caller's `.github/zizmor.yml` if there is one |
+
+### `secrets.yml` inputs
+
+| Input | Default | Meaning |
+| --- | --- | --- |
+| `scan-history` | `true` | Scan every commit (`true`) or only the checked-out files (`false`). Deleted secrets stay readable in the history, so keep it on |
+
+gitleaks picks up a `.gitleaks.toml` (extra rules, allowlists) and a `.gitleaksignore` (fingerprints of accepted
+findings, such as a test fixture) from the root of the calling repository. A real secret that is found must be rotated:
+removing it from the code doesn't remove it from the history.
 
 ## Check names
 

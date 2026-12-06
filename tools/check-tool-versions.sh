@@ -6,7 +6,7 @@
 # Run from the repository root.
 set -euo pipefail
 
-workflows=(.github/workflows/terraform.yml .github/workflows/repo-checks.yml)
+workflows=(.github/workflows/terraform.yml .github/workflows/repo-checks.yml .github/workflows/secrets.yml)
 status=0
 
 for dockerfile in tools/*/Dockerfile; do
