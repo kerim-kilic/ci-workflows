@@ -24,4 +24,4 @@ like.
 
 - **In scope:** the workflows, scripts and configuration in this repository.
 - **Out of scope:** the tools and actions these workflows run (actionlint, zizmor, ShellCheck, Terraform, TFLint, Trivy,
-  the GitHub and HashiCorp actions) and GitHub itself: please report problems in those to their maintainers.
+  gitleaks, the GitHub and HashiCorp actions) and GitHub itself: please report problems in those to their maintainers.

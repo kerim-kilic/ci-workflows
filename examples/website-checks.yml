@@ -15,12 +15,15 @@ concurrency:
 
 jobs:
   terraform:
-    uses: kerim-kilic/ci-workflows/.github/workflows/terraform.yml@RELEASE_SHA # v1.0.0
+    uses: kerim-kilic/ci-workflows/.github/workflows/terraform.yml@RELEASE_SHA # v1.2.0
     with:
       validate-directories: '["envs/shared", "envs/dev", "envs/prod"]'
       tflint-recursive: true
 
   repo:
-    uses: kerim-kilic/ci-workflows/.github/workflows/repo-checks.yml@RELEASE_SHA # v1.0.0
+    uses: kerim-kilic/ci-workflows/.github/workflows/repo-checks.yml@RELEASE_SHA # v1.2.0
     with:
       shellcheck-paths: tools/*.sh
+
+  secrets:
+    uses: kerim-kilic/ci-workflows/.github/workflows/secrets.yml@RELEASE_SHA # v1.2.0

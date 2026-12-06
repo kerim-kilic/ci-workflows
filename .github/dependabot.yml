@@ -16,7 +16,7 @@ updates:
       github-actions:
         patterns: ["*"]
 
-  # The tool versions (actionlint, zizmor, Trivy, TFLint). Dependabot can't see them in the workflows, so each one is
+  # The tool versions (actionlint, zizmor, Trivy, TFLint, gitleaks). Dependabot can't see them in the workflows, so each one is
   # also kept in tools/<tool>/Dockerfile. A pull request from here fails the self-test until the matching line in the
   # workflow is changed too: push that one-line change to the Dependabot branch, then merge.
   - package-ecosystem: "docker"
@@ -25,6 +25,7 @@ updates:
       - "/tools/zizmor"
       - "/tools/trivy"
       - "/tools/tflint"
+      - "/tools/gitleaks"
     target-branch: "dev"
     schedule:
       interval: "weekly"

@@ -1,6 +1,6 @@
 name: Self-test
 
-# Runs both reusable workflows from this commit (local paths, not a release) against the fixtures in tests/, and so
+# Runs the reusable workflows from this commit (local paths, not a release) against the fixtures in tests/, and so
 # also lints and audits this repository's own workflows. A release is only tagged on a commit where this passes.
 on:
   push:
@@ -22,6 +22,10 @@ jobs:
     uses: ./.github/workflows/repo-checks.yml
     with:
       shellcheck-paths: tests/fixtures/scripts/*.sh tools/*.sh
+
+  # Scans this repository's own history.
+  secrets:
+    uses: ./.github/workflows/secrets.yml
 
   # Fails on a Dependabot pull request that bumps tools/<tool>/Dockerfile until the workflow uses the same version.
   tool-versions:
