@@ -1,0 +1,4 @@
+---
+# Fixture for the self-test: the playbook uses a module from this collection, so linting fails if it isn't installed.
+collections:
+  - name: ansible.posix

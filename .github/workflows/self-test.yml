@@ -18,6 +18,11 @@ jobs:
     with:
       working-directory: tests/fixtures/terraform
 
+  ansible:
+    uses: ./.github/workflows/ansible.yml
+    with:
+      working-directory: tests/fixtures/ansible
+
   repo:
     uses: ./.github/workflows/repo-checks.yml
     with:

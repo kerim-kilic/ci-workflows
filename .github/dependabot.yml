@@ -34,3 +34,13 @@ updates:
     groups:
       tools:
         patterns: ["*"]
+
+  # ansible-lint is a Python package, so its version marker is a requirements.txt rather than a Dockerfile. Same rule:
+  # the pull request fails the self-test until ansible.yml installs the same version.
+  - package-ecosystem: "pip"
+    directory: "/tools/ansible-lint"
+    target-branch: "dev"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7

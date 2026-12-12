@@ -1,0 +1,3 @@
+# Version marker only, never installed from here: Dependabot watches this pin, and tools/check-tool-versions.sh makes
+# sure the workflows use the same one. Change both together.
+ansible-lint==26.11.1

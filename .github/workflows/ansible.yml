@@ -1,0 +1,52 @@
+name: Ansible checks
+
+# Reusable workflow: lints the calling repository's playbooks and roles with ansible-lint. No inventory, no vault
+# password, no connection to any host: nothing is run against a machine.
+#
+# ansible-lint runs from working-directory, so the caller's ansible.cfg (roles path, collections path) and its
+# .ansible-lint configuration apply, as they do on a real run. The ansible-lint version is pinned here and also in
+# tools/ansible-lint/requirements.txt for Dependabot: change both together (see the README). Inputs only ever reach a
+# shell through environment variables, never by expanding ${{ }} inside a script.
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Directory that holds the Ansible code (ansible.cfg, playbooks, roles), relative to the repository root.
+        type: string
+        default: ansible
+      galaxy-requirements:
+        description: >-
+          Galaxy requirements file with the collections the playbooks use, relative to working-directory. Leave empty
+          to skip installing collections.
+        type: string
+        default: requirements.yml
+
+permissions:
+  contents: read
+
+jobs:
+  ansible-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # In a venv, so the runner's own Python packages can't clash with ansible-lint's dependencies.
+      - name: Install ansible-lint
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ansible-lint"
+          "$RUNNER_TEMP/ansible-lint/bin/pip" install --quiet --disable-pip-version-check ansible-lint==26.11.1
+          echo "$RUNNER_TEMP/ansible-lint/bin" >> "$GITHUB_PATH"
+
+      - name: Install collections
+        if: inputs.galaxy-requirements != ''
+        working-directory: ${{ inputs.working-directory }}
+        env:
+          GALAXY_REQUIREMENTS: ${{ inputs.galaxy-requirements }}
+        run: ansible-galaxy collection install -r "$GALAXY_REQUIREMENTS"
+
+      - name: Lint
+        working-directory: ${{ inputs.working-directory }}
+        run: ansible-lint

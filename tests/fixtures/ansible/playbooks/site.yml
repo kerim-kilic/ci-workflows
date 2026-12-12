@@ -1,0 +1,13 @@
+---
+- name: Example play
+  hosts: all
+  become: true
+  roles:
+    - example
+
+  tasks:
+    - name: Keep swapping low
+      ansible.posix.sysctl:
+        name: vm.swappiness
+        value: "10"
+        state: present
