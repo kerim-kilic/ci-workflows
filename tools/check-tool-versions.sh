@@ -32,7 +32,9 @@ for dockerfile in tools/*/Dockerfile; do
     expected=$image_ref
   fi
 
-  found=$(grep -ohE "$pattern" "${workflows[@]}" | sort -u || true)
+  # A workflow may pull a Docker Hub image through Google's mirror (mirror.gcr.io/<image>), while the Dockerfile keeps
+  # the Docker Hub name so Dependabot can see new tags (the mirror lists none). Both name the same image.
+  found=$(grep -ohE "(mirror\.gcr\.io/)?$pattern" "${workflows[@]}" | sed 's#^mirror\.gcr\.io/##' | sort -u || true)
   if [ -z "$found" ]; then
     echo "::error file=$dockerfile::$tool isn't used in ${workflows[*]}. Remove $dockerfile or use the tool."
     status=1
