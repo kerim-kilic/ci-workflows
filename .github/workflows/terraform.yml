@@ -128,5 +128,5 @@ jobs:
         env:
           TF_DIR: ${{ inputs.working-directory }}
         run: >-
-          docker run --rm -v "$PWD:/repo:ro" --workdir /repo aquasec/trivy:0.76.2
+          docker run --rm -v "$PWD:/repo:ro" --workdir /repo ghcr.io/aquasecurity/trivy:0.76.2
           config --quiet --exit-code 1 "$TF_DIR"

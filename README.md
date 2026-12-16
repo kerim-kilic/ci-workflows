@@ -112,6 +112,14 @@ When Dependabot bumps one, the self-test's `tool-versions` job ([`tools/check-to
 fails and names the workflow line that still has the old version. Change that line on the Dependabot branch, let the
 self-test pass, merge, and release. To bump a tool by hand, change both places in the same commit.
 
+No image is pulled from Docker Hub: on 2026-12-16 every pull from there failed on GitHub's runners with
+`authentication required - incorrect username or password`, although the images are public and these workflows never
+log in, while pulls from `ghcr.io` kept working. Images come from the project's own `ghcr.io` repository where there
+is one. actionlint has none, so the workflow pulls it through Google's Docker Hub mirror
+(`mirror.gcr.io/rhysd/actionlint`, the same image digest), while its `Dockerfile` keeps the Docker Hub name: the
+mirror lists no tags, so Dependabot could not see new versions there. The version check treats both names as the
+same image.
+
 ## Security
 
 See [SECURITY.md](SECURITY.md) to report a problem privately.
